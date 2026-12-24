@@ -1208,6 +1208,7 @@
     "builder": {
       "steps": {
         "send_message": "메시지 보내기",
+        "send_image": "이미지 보내기",
         "send_buttons": "버튼 보내기",
         "send_list": "목록 보내기",
         "send_template": "템플릿 보내기",
@@ -1327,6 +1328,11 @@
       "config": {
         "messageText": "메시지 텍스트",
         "placeholderMessageText": "안녕하세요! 문의해주셔서 감사합니다…",
+        "imageUrlLabel": "이미지 URL",
+        "imageUrlPlaceholder": "https://cdn.example.com/product.jpg",
+        "imageUrlHint": "공개적으로 접근할 수 있는 HTTP(S) 이미지 URL을 사용하세요. 이 계정 소유의 Supabase Storage 링크도 지원됩니다.",
+        "imageCaptionLabel": "이미지 설명(선택 사항)",
+        "imageCaptionPlaceholder": "제품에 대한 간단한 설명을 입력하세요…",
         "tagLabel": "태그",
         "modeLabel": "모드",
         "modes": {
@@ -1384,6 +1390,7 @@
         },
         "when": "{subject} 조건",
         "noUrl": "URL 없음"
+        "noImageUrl": "이미지 URL 없음"
       }
     }
   },
@@ -2760,6 +2767,10 @@
       "webhookUrlRequired": "웹훅 URL은 필수입니다",
       "webhookUrlScheme": "웹훅 URL은 http 또는 https를 사용해야 합니다",
       "webhookUrlInvalid": "웹훅 URL이 올바른 URL이 아닙니다",
+      "imageUrlRequired": "이미지 URL은 필수입니다",
+      "imageUrlScheme": "이미지 URL은 http 또는 https를 사용해야 합니다",
+      "imageUrlInvalid": "이미지 URL이 올바르지 않습니다",
+      "imageCaptionTooLong": "이미지 설명은 1024자를 초과할 수 없습니다",
       "unknownStepType": "알 수 없는 단계 유형: {type}",
       "keywordRequired": "키워드가 하나 이상 필요합니다",
       "keywordsEmpty": "키워드는 빈 문자열일 수 없습니다",
