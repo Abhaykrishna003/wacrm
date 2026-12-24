@@ -26,6 +26,7 @@ import { engineSendImage, engineSendText, engineSendTemplate, engineSendInteract
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { isBlockedDestinationError, pinnedFetch } from '@/lib/webhooks/pinned-fetch'
+import { resolveMetaMediaLink } from '@/lib/storage/media-access'
 import { getT } from '@/lib/i18n/translate'
 import { isWithinTimeWindow } from './time-of-day'
 
@@ -801,19 +802,23 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       if (!args.contactId) throw new Error(tErr('needsContact', { step: 'send_image' }))
       const imageUrl = interpolate(cfg.image_url ?? '', args).trim()
       if (!imageUrl) throw new Error('send_image requires an image URL.')
+      const deliverableUrl = await resolveMetaMediaLink(imageUrl, args.automation.account_id)
       let parsedUrl: URL
       try {
-        parsedUrl = new URL(imageUrl)
+        parsedUrl = new URL(deliverableUrl)
       } catch {
         throw new Error('send_image requires a valid absolute image URL.')
       }
       if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
         throw new Error('send_image image URL must use http or https.')
       }
-      if (!(await isDeliverableUrl(imageUrl))) {
+      if (!(await isDeliverableUrl(deliverableUrl))) {
         throw new Error('send_image URL must resolve to a publicly reachable host.')
       }
-      const caption = cfg.caption ? interpolate(cfg.caption, args) : undefined
+      const caption =
+        typeof cfg.caption === 'string'
+          ? interpolate(cfg.caption, args).trim() || undefined
+          : undefined
       if (caption && caption.length > 1024) {
         throw new Error('send_image caption exceeds WhatsApp’s 1024-character limit.')
       }

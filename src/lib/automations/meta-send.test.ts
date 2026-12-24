@@ -135,6 +135,15 @@ describe('engineSendImage', () => {
     expect(sentImage()).toEqual({ link: SEND_IMAGE_ARGS.imageUrl })
     expect(state.insertedMessage?.content_type).toBe('image')
   })
+
+  it('drops whitespace-only captions', async () => {
+    await engineSendImage({ ...SEND_IMAGE_ARGS, caption: '   ' })
+    expect(sentImage()).toEqual({ link: SEND_IMAGE_ARGS.imageUrl })
+    expect(state.insertedMessage).toMatchObject({
+      content_type: 'image',
+      content_text: null,
+    })
+  })
 })
 
 describe('engineSendTemplate — header component', () => {

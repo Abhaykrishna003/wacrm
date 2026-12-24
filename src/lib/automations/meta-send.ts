@@ -77,7 +77,11 @@ export async function engineSendTemplate(
 export async function engineSendImage(
   args: SendImageArgs,
 ): Promise<{ whatsapp_message_id: string }> {
-  return sendViaMeta({ ...args, kind: 'image' })
+  return sendViaMeta({
+    ...args,
+    caption: args.caption?.trim() || undefined,
+    kind: 'image',
+  })
 }
 
 interface SendInteractiveArgs {
