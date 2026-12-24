@@ -493,6 +493,7 @@ export type AutomationTriggerType =
 
 export type AutomationStepType =
   | 'send_message'
+  | 'send_image'
   | 'send_buttons'
   | 'send_list'
   | 'send_template'
@@ -547,6 +548,13 @@ export type AutomationTriggerConfig =
 
 export interface SendMessageStepConfig {
   text: string;
+}
+
+export interface SendImageStepConfig {
+  /** Publicly reachable HTTP(S) image URL, or an account-owned Supabase Storage URL. */
+  image_url: string;
+  /** Optional WhatsApp image caption (maximum 1024 characters). */
+  caption?: string;
 }
 
 /**
@@ -628,6 +636,7 @@ export interface SendWebhookStepConfig {
 
 export type AutomationStepConfig =
   | SendMessageStepConfig
+  | SendImageStepConfig
   | SendButtonsStepConfig
   | SendListStepConfig
   | SendTemplateStepConfig
