@@ -1,4 +1,4 @@
-import { sendTextMessage, sendTemplateMessage } from '@/lib/whatsapp/meta-api'
+import { sendMediaMessage, sendTextMessage, sendTemplateMessage } from '@/lib/whatsapp/meta-api'
 import type { InteractiveMessagePayload } from '@/lib/whatsapp/interactive'
 import {
   engineSendInteractiveButtons,
@@ -55,6 +55,15 @@ interface SendTemplateArgs {
   params?: string[]
 }
 
+interface SendImageArgs {
+  accountId: string
+  userId: string
+  conversationId: string
+  contactId: string
+  imageUrl: string
+  caption?: string
+}
+
 export async function engineSendText(args: SendTextArgs): Promise<{ whatsapp_message_id: string }> {
   return sendViaMeta({ ...args, kind: 'text' })
 }
@@ -63,6 +72,12 @@ export async function engineSendTemplate(
   args: SendTemplateArgs,
 ): Promise<{ whatsapp_message_id: string }> {
   return sendViaMeta({ ...args, kind: 'template' })
+}
+
+export async function engineSendImage(
+  args: SendImageArgs,
+): Promise<{ whatsapp_message_id: string }> {
+  return sendViaMeta({ ...args, kind: 'image' })
 }
 
 interface SendInteractiveArgs {
@@ -111,6 +126,7 @@ export async function engineSendInteractive(
 type SendInput =
   | (SendTextArgs & { kind: 'text' })
   | (SendTemplateArgs & { kind: 'template' })
+  | (SendImageArgs & { kind: 'image' })
 
 async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: string }> {
   const db = supabaseAdmin()
@@ -143,6 +159,18 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
       : null
 
   const attempt = async (phone: string): Promise<string> => {
+    if (input.kind === 'image') {
+      const r = await sendMediaMessage({
+        phoneNumberId: config.phone_number_id,
+        accessToken,
+        to: phone,
+        accountId: input.accountId,
+        kind: 'image',
+        link: input.imageUrl,
+        caption: input.caption,
+      })
+      return r.messageId
+    }
     if (input.kind === 'template') {
       const r = await sendTemplateMessage({
         phoneNumberId: config.phone_number_id,
@@ -167,15 +195,25 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
 
   const waMessageId = await sendWithPhoneVariants(db, recipient, attempt)
 
-  const content_type = input.kind === 'template' ? 'template' : 'text'
-  // Templates persist the substituted body, same as the manual and
-  // public-API send paths. This was unconditionally null, so every
-  // automation template send rendered as an empty bubble (issue #483).
+  const content_type =
+    input.kind === 'image' ? 'image' : input.kind === 'template' ? 'template' : 'text'
+  // Keep the original image URL on the outbound message so the inbox can
+  // render the image preview after the automation has sent it.
   const content_text =
     input.kind === 'text'
       ? input.text
-      : templateContentText(templateRow, input.params ?? [])
+      : input.kind === 'image'
+        ? input.caption ?? null
+        : templateContentText(templateRow, input.params ?? [])
+  const media_url =
+    input.kind === 'image' ? input.imageUrl : templateHeaderMediaUrl(templateRow)
   const template_name = input.kind === 'template' ? input.templateName : null
+  const lastMessageText =
+    input.kind === 'image'
+      ? input.caption?.trim() || '[image]'
+      : input.kind === 'template'
+        ? (content_text ?? `[template:${input.templateName}]`)
+        : input.text
 
   await persistBotMessage(db, {
     accountId: input.accountId,
@@ -183,15 +221,12 @@ async function sendViaMeta(input: SendInput): Promise<{ whatsapp_message_id: str
     row: {
       content_type,
       content_text,
-      media_url: templateHeaderMediaUrl(templateRow),
+      media_url,
       template_name,
       message_id: waMessageId,
       status: 'sent',
     },
-    lastMessageText:
-      input.kind === 'template'
-        ? (content_text ?? `[template:${input.templateName}]`)
-        : input.text,
+    lastMessageText,
   })
 
   return { whatsapp_message_id: waMessageId }
