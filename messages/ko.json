@@ -1389,7 +1389,7 @@
           "days": "일"
         },
         "when": "{subject} 조건",
-        "noUrl": "URL 없음"
+        "noUrl": "URL 없음",
         "noImageUrl": "이미지 URL 없음"
       }
     }
