@@ -1208,6 +1208,7 @@
     "builder": {
       "steps": {
         "send_message": "Enviar mensagem",
+        "send_image": "Enviar imagem",
         "send_buttons": "Enviar botões",
         "send_list": "Enviar lista",
         "send_template": "Enviar modelo",
@@ -1327,6 +1328,11 @@
       "config": {
         "messageText": "Texto da mensagem",
         "placeholderMessageText": "Olá! Obrigado por entrar em contato…",
+        "imageUrlLabel": "URL da imagem",
+        "imageUrlPlaceholder": "https://cdn.example.com/produto.jpg",
+        "imageUrlHint": "Use uma URL de imagem HTTP(S) publicamente acessível. Links do Supabase Storage pertencentes a esta conta também são aceitos.",
+        "imageCaptionLabel": "Legenda (opcional)",
+        "imageCaptionPlaceholder": "Adicione uma breve descrição do produto…",
         "tagLabel": "Tag",
         "modeLabel": "Modo",
         "modes": {
@@ -1384,6 +1390,7 @@
         },
         "when": "quando {subject}",
         "noUrl": "sem URL"
+        "noImageUrl": "sem URL de imagem"
       }
     }
   },
@@ -2760,6 +2767,10 @@
       "webhookUrlRequired": "a URL do webhook é obrigatória",
       "webhookUrlScheme": "a URL do webhook deve usar http ou https",
       "webhookUrlInvalid": "a URL do webhook não é uma URL válida",
+      "imageUrlRequired": "a URL da imagem é obrigatória",
+      "imageUrlScheme": "a URL da imagem deve usar http ou https",
+      "imageUrlInvalid": "a URL da imagem não é válida",
+      "imageCaptionTooLong": "a legenda da imagem não pode exceder 1024 caracteres",
       "unknownStepType": "tipo de etapa desconhecido: {type}",
       "keywordRequired": "é necessária pelo menos uma palavra-chave",
       "keywordsEmpty": "as palavras-chave não podem ser vazias",
