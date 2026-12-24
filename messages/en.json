@@ -1208,6 +1208,7 @@
     "builder": {
       "steps": {
         "send_message": "Send Message",
+        "send_image": "Send Image",
         "send_buttons": "Send Buttons",
         "send_list": "Send List",
         "send_template": "Send Template",
@@ -1327,6 +1328,11 @@
       "config": {
         "messageText": "Message text",
         "placeholderMessageText": "Hi! Thanks for reaching out…",
+        "imageUrlLabel": "Image URL",
+        "imageUrlPlaceholder": "https://cdn.example.com/product.jpg",
+        "imageUrlHint": "Use a publicly reachable HTTP(S) image URL. Account-owned Supabase Storage links are also supported.",
+        "imageCaptionLabel": "Caption (optional)",
+        "imageCaptionPlaceholder": "Add a short product description…",
         "tagLabel": "Tag",
         "modeLabel": "Mode",
         "modes": {
@@ -1384,6 +1390,7 @@
         },
         "when": "when {subject}",
         "noUrl": "no url"
+        "noImageUrl": "no image URL"
       }
     }
   },
@@ -2760,6 +2767,10 @@
       "webhookUrlRequired": "webhook URL is required",
       "webhookUrlScheme": "webhook URL must use http or https",
       "webhookUrlInvalid": "webhook URL is not a valid URL",
+      "imageUrlRequired": "image URL is required",
+      "imageUrlScheme": "image URL must use http or https",
+      "imageUrlInvalid": "image URL is not a valid URL",
+      "imageCaptionTooLong": "image caption cannot exceed 1024 characters",
       "unknownStepType": "unknown step type: {type}",
       "keywordRequired": "at least one keyword is required",
       "keywordsEmpty": "keywords cannot be empty strings",
