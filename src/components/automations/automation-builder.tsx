@@ -33,6 +33,7 @@ import {
   ArrowUp,
   MousePointerClick,
   List,
+  Image as ImageIcon,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -122,6 +123,7 @@ interface StepMeta {
 
 const STEP_META: Record<AutomationStepType, StepMeta> = {
   send_message: { label: "send_message", icon: MessageSquare, border: "border-l-primary" },
+  send_image: { label: "send_image", icon: ImageIcon, border: "border-l-primary" },
   send_buttons: { label: "send_buttons", icon: MousePointerClick, border: "border-l-primary" },
   send_list: { label: "send_list", icon: List, border: "border-l-primary" },
   send_template: { label: "send_template", icon: FileText, border: "border-l-primary" },
@@ -138,6 +140,7 @@ const STEP_META: Record<AutomationStepType, StepMeta> = {
 
 const ADDABLE_STEPS: AutomationStepType[] = [
   "send_message",
+  "send_image",
   "send_buttons",
   "send_list",
   "send_template",
@@ -194,6 +197,8 @@ function blankConfig(type: AutomationStepType): Record<string, unknown> {
   switch (type) {
     case "send_message":
       return { text: "" }
+    case "send_image":
+      return { image_url: "", caption: "" }
     case "send_buttons":
       return toStepConfig(blankButtonsPayload())
     case "send_list":
@@ -1411,6 +1416,35 @@ function StepEditor({
           />
         </FieldBlock>
       )
+    case "send_image":
+      return (
+        <>
+          <FieldBlock label={t("config.imageUrlLabel")}>
+            <Input
+              type="url"
+              value={(cfg.image_url as string) ?? ""}
+              onChange={(e) => set({ image_url: e.target.value })}
+              placeholder={t("config.imageUrlPlaceholder")}
+              className="bg-muted text-foreground"
+            />
+          </FieldBlock>
+          <p className="-mt-1 mb-2 text-[11px] text-muted-foreground">
+            {t("config.imageUrlHint")}
+          </p>
+          <FieldBlock label={t("config.imageCaptionLabel")}>
+            <Textarea
+              value={(cfg.caption as string) ?? ""}
+              onChange={(e) => set({ caption: e.target.value })}
+              placeholder={t("config.imageCaptionPlaceholder")}
+              maxLength={1024}
+              className="min-h-20 bg-muted text-foreground"
+            />
+            <p className="mt-1 text-right text-[10px] text-muted-foreground">
+              {String(((cfg.caption as string) ?? "").length)}/1024
+            </p>
+          </FieldBlock>
+        </>
+      )
     case "send_buttons":
     case "send_list":
       // The whole step_config IS the interactive payload; the shared
@@ -1617,6 +1651,8 @@ function previewFor(
   switch (step.step_type) {
     case "send_message":
       return (step.step_config.text as string) || t("preview.noText")
+    case "send_image":
+      return (step.step_config.caption as string) || (step.step_config.image_url as string) || t("preview.noImageUrl")
     case "send_buttons":
     case "send_list": {
       const preview =
