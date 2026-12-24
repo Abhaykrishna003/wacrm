@@ -8,6 +8,7 @@ import type {
   InteractiveReplyTriggerConfig,
   TagTriggerConfig,
   SendMessageStepConfig,
+  SendImageStepConfig,
   SendButtonsStepConfig,
   SendListStepConfig,
   SendTemplateStepConfig,
@@ -21,7 +22,7 @@ import type {
 import { supabaseAdmin } from './admin-client'
 import { addContactTagIfAbsent } from '@/lib/contacts/tag-write'
 import { MAX_TAG_CHAIN_DEPTH, getTagChainDepth } from '@/lib/contacts/tag-chain'
-import { engineSendText, engineSendTemplate, engineSendInteractive } from './meta-send'
+import { engineSendImage, engineSendText, engineSendTemplate, engineSendInteractive } from './meta-send'
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { isBlockedDestinationError, pinnedFetch } from '@/lib/webhooks/pinned-fetch'
@@ -793,6 +794,39 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
         text,
       })
       return `sent via Meta (${whatsapp_message_id})`
+    }
+
+    case 'send_image': {
+      const cfg = step.step_config as SendImageStepConfig
+      if (!args.contactId) throw new Error(tErr('needsContact', { step: 'send_image' }))
+      const imageUrl = interpolate(cfg.image_url ?? '', args).trim()
+      if (!imageUrl) throw new Error('send_image requires an image URL.')
+      let parsedUrl: URL
+      try {
+        parsedUrl = new URL(imageUrl)
+      } catch {
+        throw new Error('send_image requires a valid absolute image URL.')
+      }
+      if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+        throw new Error('send_image image URL must use http or https.')
+      }
+      if (!(await isDeliverableUrl(imageUrl))) {
+        throw new Error('send_image URL must resolve to a publicly reachable host.')
+      }
+      const caption = cfg.caption ? interpolate(cfg.caption, args) : undefined
+      if (caption && caption.length > 1024) {
+        throw new Error('send_image caption exceeds WhatsApp’s 1024-character limit.')
+      }
+      const conversationId = await resolveConversationId(args)
+      const { whatsapp_message_id } = await engineSendImage({
+        accountId: args.automation.account_id,
+        userId: args.automation.user_id,
+        conversationId,
+        contactId: args.contactId,
+        imageUrl,
+        caption,
+      })
+      return `image sent via Meta (${whatsapp_message_id})`
     }
 
     case 'send_buttons':
