@@ -1389,7 +1389,7 @@
           "days": "dias"
         },
         "when": "quando {subject}",
-        "noUrl": "sem URL"
+        "noUrl": "sem URL",
         "noImageUrl": "sem URL de imagem"
       }
     }
