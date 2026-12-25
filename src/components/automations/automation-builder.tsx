@@ -1007,6 +1007,22 @@ function KeywordMatchConfig({
           </p>
         )}
       </div>
+      <label className="flex items-start gap-2 text-xs text-foreground">
+        <input
+          type="checkbox"
+          checked={config?.exclude_first_inbound === true}
+          onChange={(e) =>
+            onChange({ ...config, exclude_first_inbound: e.target.checked })
+          }
+          className="mt-0.5 h-3.5 w-3.5 accent-primary"
+        />
+        <span>
+          {t("config.excludeFirstInbound")}
+          <span className="block text-muted-foreground">
+            {t("config.excludeFirstInboundHint")}
+          </span>
+        </span>
+      </label>
     </div>
   )
 }
