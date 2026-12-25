@@ -2096,7 +2096,7 @@
       "themes": {
         "violet": {
           "name": "Violet",
-          "tagline": "The default — confident, slightly playful."
+          "tagline": "Classic violet — confident and slightly playful."
         },
         "emerald": {
           "name": "Emerald",
@@ -2113,6 +2113,10 @@
         "rose": {
           "name": "Rose",
           "tagline": "Bold and modern — D2C, creator-economy, lifestyle."
+        },
+        "forest": {
+          "name": "Forest",
+          "tagline": "Evergreen green, soft sage, and warm linen for calmer workdays."
         }
       }
     },

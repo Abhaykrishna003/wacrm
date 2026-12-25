@@ -2096,7 +2096,7 @@
       "themes": {
         "violet": {
           "name": "Violeta",
-          "tagline": "O padrão — transmite confiança com um toque descontraído."
+          "tagline": "Violeta clássico — transmite confiança com um toque descontraído."
         },
         "emerald": {
           "name": "Esmeralda",
@@ -2113,6 +2113,10 @@
         "rose": {
           "name": "Rosa",
           "tagline": "Marcante e moderno — para marcas de consumo, criadores de conteúdo e estilo de vida."
+        },
+        "forest": {
+          "name": "Floresta",
+          "tagline": "Verde floresta, sálvia suave e linho quente para dias de trabalho mais tranquilos."
         }
       }
     },

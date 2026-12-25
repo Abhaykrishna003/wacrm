@@ -48,8 +48,8 @@ const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
-  colorScheme: "dark light",
+  themeColor: "#f1f4eb",
+  colorScheme: "light dark",
 };
 
 // Inline boot script — runs before React hydrates so the user's
