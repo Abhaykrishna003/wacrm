@@ -157,20 +157,50 @@ html[data-mode="light"] {
   --status-critical: #c43232;
 }
 
+
+/* Warm ivory canvas and soft botanical neutrals in light mode. */
+html[data-mode="light"] {
+  --background: oklch(0.975 0.012 95);
+  --foreground: oklch(0.24 0.025 145);
+  --card: oklch(0.995 0.006 95);
+  --card-2: oklch(0.955 0.014 95);
+  --card-foreground: oklch(0.24 0.025 145);
+  --popover: oklch(0.995 0.006 95);
+  --popover-foreground: oklch(0.24 0.025 145);
+  --secondary: oklch(0.94 0.018 120);
+  --secondary-foreground: oklch(0.29 0.035 145);
+  --muted: oklch(0.945 0.014 105);
+  --muted-foreground: oklch(0.48 0.025 145);
+  --accent: oklch(0.93 0.025 135);
+  --accent-foreground: oklch(0.28 0.04 145);
+  --border: oklch(0.89 0.018 115);
+  --input: oklch(0.89 0.018 115);
+  --sidebar: oklch(0.955 0.018 112);
+  --sidebar-foreground: oklch(0.24 0.025 145);
+  --sidebar-accent: oklch(0.92 0.028 135);
+  --sidebar-accent-foreground: oklch(0.28 0.04 145);
+  --sidebar-border: oklch(0.89 0.018 115);
+  --chart-2: oklch(0.58 0.09 190);
+  --chart-3: oklch(0.66 0.09 85);
+  --chart-4: oklch(0.7 0.08 45);
+  --chart-5: oklch(0.58 0.07 235);
+}
+
 /* ---- ACCENT: primary color ---- */
 
+/* Nature-inspired default: sage, fern and warm ivory. */
 :root,
 html[data-theme="violet"] {
-  --primary: oklch(0.526 0.247 293);
-  --primary-foreground: oklch(0.985 0 0);
-  --primary-hover: oklch(0.6 0.22 293);
-  --primary-soft: oklch(0.526 0.247 293 / 0.12);
-  --primary-soft-2: oklch(0.526 0.247 293 / 0.2);
-  --ring: oklch(0.526 0.247 293);
-  --chart-1: oklch(0.526 0.247 293);
-  --sidebar-primary: oklch(0.526 0.247 293);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-ring: oklch(0.526 0.247 293);
+  --primary: oklch(0.48 0.105 151);
+  --primary-foreground: oklch(0.99 0.01 100);
+  --primary-hover: oklch(0.43 0.11 151);
+  --primary-soft: oklch(0.48 0.105 151 / 0.12);
+  --primary-soft-2: oklch(0.48 0.105 151 / 0.2);
+  --ring: oklch(0.48 0.105 151);
+  --chart-1: oklch(0.48 0.105 151);
+  --sidebar-primary: oklch(0.48 0.105 151);
+  --sidebar-primary-foreground: oklch(0.99 0.01 100);
+  --sidebar-ring: oklch(0.48 0.105 151);
 }
 
 html[data-theme="emerald"] {
