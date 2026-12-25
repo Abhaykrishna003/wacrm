@@ -1375,7 +1375,9 @@
         "matchExact": "Exact",
         "waitForReply": "Wait for reply before continuing",
         "waitForReplyHint": "Pauses here until the customer taps a button or replies (up to 24h). The steps after this one, including If/Else on message content, then use their reply.",
-        "closeConversationHint": "Sets the conversation status to \"closed\". No configuration needed."
+        "closeConversationHint": "Sets the conversation status to \"closed\". No configuration needed.",
+        "excludeFirstInbound": "Skip first inbound message",
+        "excludeFirstInboundHint": "When enabled, this keyword automation won't run for a contact's first-ever message. Use this to prevent a duplicate welcome reply."
       },
       "preview": {
         "noText": "no text yet",
