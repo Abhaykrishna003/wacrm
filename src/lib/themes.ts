@@ -70,8 +70,8 @@ export const THEMES: ReadonlyArray<ThemeMeta> = [
   {
     id: "violet",
     name: "Violet",
-    tagline: "The default — confident, slightly playful.",
-    swatch: "oklch(0.526 0.247 293)",
+    tagline: "A grounded fern green inspired by nature.",
+    swatch: "oklch(0.48 0.105 151)",
   },
   {
     id: "emerald",
