@@ -1375,7 +1375,9 @@
         "matchExact": "Exata",
         "waitForReply": "Aguardar resposta antes de continuar",
         "waitForReplyHint": "Pausa aqui até o cliente tocar em um botão ou responder (até 24h). As etapas seguintes, incluindo Se/Senão no conteúdo da mensagem, usam essa resposta.",
-        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária."
+        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária.",
+        "excludeFirstInbound": "Ignorar a primeira mensagem recebida",
+        "excludeFirstInboundHint": "Quando ativado, esta automação por palavra-chave não será executada na primeira mensagem do contato. Use para evitar uma saudação duplicada."
       },
       "preview": {
         "noText": "sem texto ainda",
