@@ -825,6 +825,14 @@
     "card": {
       "noContact": "Sin contacto",
       "won": "Ganado",
+      "paymentUpi": "UPI",
+      "paymentCod": "COD",
+      "paymentPending": "Pendiente",
+      "paymentPaid": "Pagado",
+      "paymentFailed": "Fallido",
+      "paymentRefunded": "Reembolsado",
+      "paymentCodDue": "COD pendiente",
+      "paymentCollected": "Cobrado",
       "lost": "Perdido"
     },
     "form": {
@@ -840,6 +848,22 @@
       "currency": "Moneda",
       "expectedCloseDate": "Fecha estimada de cierre",
       "stage": "Etapa",
+      "paymentMethod": "Método de pago",
+      "paymentMethodNone": "Sin seleccionar",
+      "paymentMethodUpi": "UPI",
+      "paymentMethodCod": "Pago contra entrega (COD)",
+      "paymentStatus": "Estado del pago",
+      "paymentStatusPending": "Pendiente de verificación",
+      "paymentStatusPaid": "Pagado — verificado",
+      "paymentStatusFailed": "Pago fallido",
+      "paymentStatusRefunded": "Reembolsado",
+      "paymentStatusCodDue": "Cobrar al entregar",
+      "paymentStatusCollected": "Cobrado",
+      "paymentReference": "Referencia de transacción (UTR)",
+      "paymentReferencePlaceholder": "Introduce la referencia de la transacción UPI",
+      "paymentReferenceRequired": "Introduce la referencia de la transacción UPI antes de marcar el pago como verificado.",
+      "paymentVerifiedAt": "Verificado el {date}",
+      "paymentFieldsHint": "Marca el pago UPI como recibido solo después de comprobar tu cuenta bancaria/UPI. Una captura de pantalla no es prueba suficiente.",
       "assignedTo": "Asignado a",
       "unassigned": "Sin asignar",
       "notes": "Notas",
@@ -1208,6 +1232,7 @@
     "builder": {
       "steps": {
         "send_message": "Enviar mensaje",
+        "send_image": "Enviar imagen",
         "send_buttons": "Enviar botones",
         "send_list": "Enviar lista",
         "send_template": "Enviar plantilla",
@@ -1327,6 +1352,11 @@
       "config": {
         "messageText": "Texto del mensaje",
         "placeholderMessageText": "¡Hola! Gracias por escribirnos…",
+        "imageUrlLabel": "URL de la imagen",
+        "imageUrlPlaceholder": "https://cdn.example.com/producto.jpg",
+        "imageUrlHint": "Usa una URL de imagen HTTP(S) accesible públicamente. También se admiten enlaces de Supabase Storage propiedad de esta cuenta.",
+        "imageCaptionLabel": "Pie de imagen (opcional)",
+        "imageCaptionPlaceholder": "Añade una breve descripción del producto…",
         "tagLabel": "Etiqueta",
         "modeLabel": "Modo",
         "modes": {
@@ -1369,7 +1399,9 @@
         "matchExact": "Exacta",
         "waitForReply": "Esperar respuesta antes de continuar",
         "waitForReplyHint": "Se detiene aquí hasta que el cliente toque un botón o responda (hasta 24 h). Los pasos siguientes, incluido Si/Si no sobre el contenido del mensaje, usan esa respuesta.",
-        "closeConversationHint": "Cambia el estado de la conversación a \"cerrada\". No requiere configuración."
+        "closeConversationHint": "Cambia el estado de la conversación a \"cerrada\". No requiere configuración.",
+        "excludeFirstInbound": "Omitir el primer mensaje entrante",
+        "excludeFirstInboundHint": "Si está activado, esta automatización de palabras clave no se ejecutará con el primer mensaje del contacto. Úsalo para evitar una bienvenida duplicada."
       },
       "preview": {
         "noText": "sin texto aún",
@@ -1383,7 +1415,8 @@
           "days": "días"
         },
         "when": "cuando {subject}",
-        "noUrl": "sin URL"
+        "noUrl": "sin URL",
+        "noImageUrl": "sin URL de imagen"
       }
     }
   },
@@ -2760,6 +2793,10 @@
       "webhookUrlRequired": "la URL del webhook es obligatoria",
       "webhookUrlScheme": "la URL del webhook debe usar http o https",
       "webhookUrlInvalid": "la URL del webhook no es una URL válida",
+      "imageUrlRequired": "la URL de la imagen es obligatoria",
+      "imageUrlScheme": "la URL de la imagen debe usar http o https",
+      "imageUrlInvalid": "la URL de la imagen no es válida",
+      "imageCaptionTooLong": "el pie de imagen no puede superar los 1024 caracteres",
       "unknownStepType": "tipo de paso desconocido: {type}",
       "keywordRequired": "se requiere al menos una palabra clave",
       "keywordsEmpty": "las palabras clave no pueden estar vacías",

@@ -825,6 +825,14 @@
     "card": {
       "noContact": "Sem contato",
       "won": "Ganho",
+      "paymentUpi": "UPI",
+      "paymentCod": "COD",
+      "paymentPending": "Pendente",
+      "paymentPaid": "Pago",
+      "paymentFailed": "Falhou",
+      "paymentRefunded": "Reembolsado",
+      "paymentCodDue": "COD a receber",
+      "paymentCollected": "Recebido",
       "lost": "Perdido"
     },
     "form": {
@@ -840,6 +848,22 @@
       "currency": "Moeda",
       "expectedCloseDate": "Data prevista de fechamento",
       "stage": "Etapa",
+      "paymentMethod": "Forma de pagamento",
+      "paymentMethodNone": "Não selecionado",
+      "paymentMethodUpi": "UPI",
+      "paymentMethodCod": "Pagamento na entrega (COD)",
+      "paymentStatus": "Status do pagamento",
+      "paymentStatusPending": "Aguardando verificação",
+      "paymentStatusPaid": "Pago — verificado",
+      "paymentStatusFailed": "Pagamento falhou",
+      "paymentStatusRefunded": "Reembolsado",
+      "paymentStatusCodDue": "Cobrar na entrega",
+      "paymentStatusCollected": "Recebido",
+      "paymentReference": "Referência da transação (UTR)",
+      "paymentReferencePlaceholder": "Insira a referência da transação UPI",
+      "paymentReferenceRequired": "Insira a referência da transação UPI antes de marcar o pagamento como verificado.",
+      "paymentVerifiedAt": "Verificado em {date}",
+      "paymentFieldsHint": "Marque UPI como pago somente após conferir sua conta bancária/UPI. Uma captura de tela não comprova o pagamento.",
       "assignedTo": "Atribuído a",
       "unassigned": "Não atribuído",
       "notes": "Notas",
@@ -1208,6 +1232,7 @@
     "builder": {
       "steps": {
         "send_message": "Enviar mensagem",
+        "send_image": "Enviar imagem",
         "send_buttons": "Enviar botões",
         "send_list": "Enviar lista",
         "send_template": "Enviar modelo",
@@ -1327,6 +1352,11 @@
       "config": {
         "messageText": "Texto da mensagem",
         "placeholderMessageText": "Olá! Obrigado por entrar em contato…",
+        "imageUrlLabel": "URL da imagem",
+        "imageUrlPlaceholder": "https://cdn.example.com/produto.jpg",
+        "imageUrlHint": "Use uma URL de imagem HTTP(S) publicamente acessível. Links do Supabase Storage pertencentes a esta conta também são aceitos.",
+        "imageCaptionLabel": "Legenda (opcional)",
+        "imageCaptionPlaceholder": "Adicione uma breve descrição do produto…",
         "tagLabel": "Tag",
         "modeLabel": "Modo",
         "modes": {
@@ -1369,7 +1399,9 @@
         "matchExact": "Exata",
         "waitForReply": "Aguardar resposta antes de continuar",
         "waitForReplyHint": "Pausa aqui até o cliente tocar em um botão ou responder (até 24h). As etapas seguintes, incluindo Se/Senão no conteúdo da mensagem, usam essa resposta.",
-        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária."
+        "closeConversationHint": "Define o status da conversa como \"fechada\". Nenhuma configuração necessária.",
+        "excludeFirstInbound": "Ignorar a primeira mensagem recebida",
+        "excludeFirstInboundHint": "Quando ativado, esta automação por palavra-chave não será executada na primeira mensagem do contato. Use para evitar uma saudação duplicada."
       },
       "preview": {
         "noText": "sem texto ainda",
@@ -1383,7 +1415,8 @@
           "days": "dias"
         },
         "when": "quando {subject}",
-        "noUrl": "sem URL"
+        "noUrl": "sem URL",
+        "noImageUrl": "sem URL de imagem"
       }
     }
   },
@@ -2760,6 +2793,10 @@
       "webhookUrlRequired": "a URL do webhook é obrigatória",
       "webhookUrlScheme": "a URL do webhook deve usar http ou https",
       "webhookUrlInvalid": "a URL do webhook não é uma URL válida",
+      "imageUrlRequired": "a URL da imagem é obrigatória",
+      "imageUrlScheme": "a URL da imagem deve usar http ou https",
+      "imageUrlInvalid": "a URL da imagem não é válida",
+      "imageCaptionTooLong": "a legenda da imagem não pode exceder 1024 caracteres",
       "unknownStepType": "tipo de etapa desconhecido: {type}",
       "keywordRequired": "é necessária pelo menos uma palavra-chave",
       "keywordsEmpty": "as palavras-chave não podem ser vazias",

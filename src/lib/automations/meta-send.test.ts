@@ -44,7 +44,7 @@ vi.mock('./admin-client', () => ({
   }),
 }))
 
-import { engineSendTemplate } from './meta-send'
+import { engineSendImage, engineSendTemplate } from './meta-send'
 
 type FetchResult = { ok: boolean; json: () => Promise<unknown> }
 
@@ -61,6 +61,12 @@ function sentTemplate(): Record<string, unknown> {
   return JSON.parse(String(init?.body)).template
 }
 
+function sentImage(): Record<string, unknown> {
+  expect(fetchMock).toHaveBeenCalledTimes(1)
+  const init = fetchMock.mock.calls[0][1]
+  return JSON.parse(String(init?.body)).image
+}
+
 const BASE_ROW = {
   id: 'tpl-1',
   user_id: 'u-1',
@@ -69,6 +75,15 @@ const BASE_ROW = {
   language: 'en_US',
   body_text: 'Your order {{1}} ships on {{2}}',
   created_at: '2026-01-01T00:00:00Z',
+}
+
+const SEND_IMAGE_ARGS = {
+  accountId: 'acct-1',
+  userId: 'u-1',
+  conversationId: 'cv-1',
+  contactId: 'ct-1',
+  imageUrl: 'https://cdn.example.com/products/blue-forest.jpg',
+  caption: 'A handmade blue forest painting',
 }
 
 const SEND_ARGS = {
@@ -97,6 +112,38 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals()
+})
+
+describe('engineSendImage', () => {
+  it('sends an image with a caption and persists the media URL to the inbox message', async () => {
+    await engineSendImage(SEND_IMAGE_ARGS)
+
+    expect(sentImage()).toEqual({
+      link: SEND_IMAGE_ARGS.imageUrl,
+      caption: SEND_IMAGE_ARGS.caption,
+    })
+    expect(state.insertedMessage).toMatchObject({
+      content_type: 'image',
+      content_text: SEND_IMAGE_ARGS.caption,
+      media_url: SEND_IMAGE_ARGS.imageUrl,
+      status: 'sent',
+    })
+  })
+
+  it('sends an image without a caption', async () => {
+    await engineSendImage({ ...SEND_IMAGE_ARGS, caption: undefined })
+    expect(sentImage()).toEqual({ link: SEND_IMAGE_ARGS.imageUrl })
+    expect(state.insertedMessage?.content_type).toBe('image')
+  })
+
+  it('drops whitespace-only captions', async () => {
+    await engineSendImage({ ...SEND_IMAGE_ARGS, caption: '   ' })
+    expect(sentImage()).toEqual({ link: SEND_IMAGE_ARGS.imageUrl })
+    expect(state.insertedMessage).toMatchObject({
+      content_type: 'image',
+      content_text: null,
+    })
+  })
 })
 
 describe('engineSendTemplate — header component', () => {

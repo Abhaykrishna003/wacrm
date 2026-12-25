@@ -596,6 +596,37 @@ describe("triggerMatches — keyword_match", () => {
   const on = (a: Automation, text: string) =>
     triggerMatches(a, { message_text: text });
 
+  it("skips a configured greeting keyword automation on the first inbound message only", () => {
+    const greeting = automation({
+      keywords: ["hi", "hello"],
+      exclude_first_inbound: true,
+    })
+
+    expect(
+      triggerMatches(greeting, {
+        message_text: "Hi",
+        is_first_inbound_message: true,
+      }),
+    ).toBe(false)
+
+    expect(
+      triggerMatches(greeting, {
+        message_text: "Hi",
+        is_first_inbound_message: false,
+      }),
+    ).toBe(true)
+  })
+
+  it("does not change other keyword automations on a first inbound message", () => {
+    const price = automation({ keywords: ["price"] })
+    expect(
+      triggerMatches(price, {
+        message_text: "price",
+        is_first_inbound_message: true,
+      }),
+    ).toBe(true)
+  })
+
   it("keeps `contains` as a raw substring test", () => {
     // Issue #409 asked for this to become word-boundary matching. It
     // deliberately did NOT change: existing automations relying on

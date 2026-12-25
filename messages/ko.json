@@ -825,6 +825,14 @@
     "card": {
       "noContact": "연락처 없음",
       "won": "성사",
+      "paymentUpi": "UPI",
+      "paymentCod": "COD",
+      "paymentPending": "확인 대기",
+      "paymentPaid": "결제 완료",
+      "paymentFailed": "실패",
+      "paymentRefunded": "환불",
+      "paymentCodDue": "수금 대기",
+      "paymentCollected": "수금 완료",
       "lost": "실패"
     },
     "form": {
@@ -840,6 +848,22 @@
       "currency": "통화",
       "expectedCloseDate": "예상 마감일",
       "stage": "단계",
+      "paymentMethod": "결제 수단",
+      "paymentMethodNone": "선택 안 함",
+      "paymentMethodUpi": "UPI",
+      "paymentMethodCod": "상품 수령 시 결제(COD)",
+      "paymentStatus": "결제 상태",
+      "paymentStatusPending": "확인 대기",
+      "paymentStatusPaid": "결제 완료 — 확인됨",
+      "paymentStatusFailed": "결제 실패",
+      "paymentStatusRefunded": "환불됨",
+      "paymentStatusCodDue": "배송 시 수금",
+      "paymentStatusCollected": "수금 완료",
+      "paymentReference": "거래 참조 번호(UTR)",
+      "paymentReferencePlaceholder": "UPI 거래 참조 번호 입력",
+      "paymentReferenceRequired": "결제 완료로 표시하기 전에 UPI 거래 참조 번호를 입력하세요.",
+      "paymentVerifiedAt": "확인 시간 {date}",
+      "paymentFieldsHint": "은행/UPI 계좌에서 확인한 후에만 UPI 결제를 완료로 표시하세요. 스크린샷만으로 결제를 확인하지 마세요.",
       "assignedTo": "담당자",
       "unassigned": "담당자 없음",
       "notes": "메모",
@@ -1208,6 +1232,7 @@
     "builder": {
       "steps": {
         "send_message": "메시지 보내기",
+        "send_image": "이미지 보내기",
         "send_buttons": "버튼 보내기",
         "send_list": "목록 보내기",
         "send_template": "템플릿 보내기",
@@ -1327,6 +1352,11 @@
       "config": {
         "messageText": "메시지 텍스트",
         "placeholderMessageText": "안녕하세요! 문의해주셔서 감사합니다…",
+        "imageUrlLabel": "이미지 URL",
+        "imageUrlPlaceholder": "https://cdn.example.com/product.jpg",
+        "imageUrlHint": "공개적으로 접근할 수 있는 HTTP(S) 이미지 URL을 사용하세요. 이 계정 소유의 Supabase Storage 링크도 지원됩니다.",
+        "imageCaptionLabel": "이미지 설명(선택 사항)",
+        "imageCaptionPlaceholder": "제품에 대한 간단한 설명을 입력하세요…",
         "tagLabel": "태그",
         "modeLabel": "모드",
         "modes": {
@@ -1369,7 +1399,9 @@
         "matchExact": "정확히 일치",
         "waitForReply": "계속하기 전에 답장 기다리기",
         "waitForReplyHint": "고객이 버튼을 누르거나 답장할 때까지 여기서 멈춥니다(최대 24시간). 이후 단계(메시지 내용 조건 포함)는 그 답장을 사용합니다.",
-        "closeConversationHint": "대화 상태를 \"닫힘\"으로 설정합니다. 추가 설정이 필요 없습니다."
+        "closeConversationHint": "대화 상태를 \"닫힘\"으로 설정합니다. 추가 설정이 필요 없습니다.",
+        "excludeFirstInbound": "첫 수신 메시지 건너뛰기",
+        "excludeFirstInboundHint": "켜면 연락처의 첫 메시지에는 이 키워드 자동화가 실행되지 않습니다. 중복 환영 메시지를 방지할 때 사용하세요."
       },
       "preview": {
         "noText": "아직 텍스트 없음",
@@ -1383,7 +1415,8 @@
           "days": "일"
         },
         "when": "{subject} 조건",
-        "noUrl": "URL 없음"
+        "noUrl": "URL 없음",
+        "noImageUrl": "이미지 URL 없음"
       }
     }
   },
@@ -2760,6 +2793,10 @@
       "webhookUrlRequired": "웹훅 URL은 필수입니다",
       "webhookUrlScheme": "웹훅 URL은 http 또는 https를 사용해야 합니다",
       "webhookUrlInvalid": "웹훅 URL이 올바른 URL이 아닙니다",
+      "imageUrlRequired": "이미지 URL은 필수입니다",
+      "imageUrlScheme": "이미지 URL은 http 또는 https를 사용해야 합니다",
+      "imageUrlInvalid": "이미지 URL이 올바르지 않습니다",
+      "imageCaptionTooLong": "이미지 설명은 1024자를 초과할 수 없습니다",
       "unknownStepType": "알 수 없는 단계 유형: {type}",
       "keywordRequired": "키워드가 하나 이상 필요합니다",
       "keywordsEmpty": "키워드는 빈 문자열일 수 없습니다",

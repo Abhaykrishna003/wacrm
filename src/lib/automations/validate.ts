@@ -63,6 +63,24 @@ function validateOne(step: StepLike, path: string, issues: ValidationIssue[]): v
         issues.push({ path: `${path}.text`, message: t('messageTextRequired') })
       }
       break
+    case 'send_image': {
+      if (!nonEmpty(c.image_url)) {
+        issues.push({ path: `${path}.image_url`, message: t('imageUrlRequired') })
+        break
+      }
+      try {
+        const imageUrl = new URL(String(c.image_url))
+        if (imageUrl.protocol !== 'http:' && imageUrl.protocol !== 'https:') {
+          issues.push({ path: `${path}.image_url`, message: t('imageUrlScheme') })
+        }
+      } catch {
+        issues.push({ path: `${path}.image_url`, message: t('imageUrlInvalid') })
+      }
+      if (typeof c.caption === 'string' && c.caption.length > 1024) {
+        issues.push({ path: `${path}.caption`, message: t('imageCaptionTooLong') })
+      }
+      break
+    }
     case 'send_buttons':
     case 'send_list': {
       // The whole step_config IS the interactive payload; validate it

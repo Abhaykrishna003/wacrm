@@ -8,6 +8,7 @@ import type {
   InteractiveReplyTriggerConfig,
   TagTriggerConfig,
   SendMessageStepConfig,
+  SendImageStepConfig,
   SendButtonsStepConfig,
   SendListStepConfig,
   SendTemplateStepConfig,
@@ -21,10 +22,11 @@ import type {
 import { supabaseAdmin } from './admin-client'
 import { addContactTagIfAbsent } from '@/lib/contacts/tag-write'
 import { MAX_TAG_CHAIN_DEPTH, getTagChainDepth } from '@/lib/contacts/tag-chain'
-import { engineSendText, engineSendTemplate, engineSendInteractive } from './meta-send'
+import { engineSendImage, engineSendText, engineSendTemplate, engineSendInteractive } from './meta-send'
 import { validateInteractivePayload } from '@/lib/whatsapp/interactive'
 import { isDeliverableUrl } from '@/lib/webhooks/ssrf'
 import { isBlockedDestinationError, pinnedFetch } from '@/lib/webhooks/pinned-fetch'
+import { resolveMetaMediaLink } from '@/lib/storage/media-access'
 import { getT } from '@/lib/i18n/translate'
 import { isWithinTimeWindow } from './time-of-day'
 
@@ -48,6 +50,8 @@ export interface AutomationContext {
   agent_id?: string
   /** Button / list-row id the customer tapped, for interactive_reply. */
   interactive_reply_id?: string
+  /** True when the inbound message is the contact's first-ever customer message. */
+  is_first_inbound_message?: boolean
 }
 
 export interface DispatchInput {
@@ -795,6 +799,43 @@ async function runStep(step: AutomationStep, args: ExecuteArgs): Promise<string>
       return `sent via Meta (${whatsapp_message_id})`
     }
 
+    case 'send_image': {
+      const cfg = step.step_config as SendImageStepConfig
+      if (!args.contactId) throw new Error(tErr('needsContact', { step: 'send_image' }))
+      const imageUrl = interpolate(cfg.image_url ?? '', args).trim()
+      if (!imageUrl) throw new Error('send_image requires an image URL.')
+      const deliverableUrl = await resolveMetaMediaLink(imageUrl, args.automation.account_id)
+      let parsedUrl: URL
+      try {
+        parsedUrl = new URL(deliverableUrl)
+      } catch {
+        throw new Error('send_image requires a valid absolute image URL.')
+      }
+      if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+        throw new Error('send_image image URL must use http or https.')
+      }
+      if (!(await isDeliverableUrl(deliverableUrl))) {
+        throw new Error('send_image URL must resolve to a publicly reachable host.')
+      }
+      const caption =
+        typeof cfg.caption === 'string'
+          ? interpolate(cfg.caption, args).trim() || undefined
+          : undefined
+      if (caption && caption.length > 1024) {
+        throw new Error('send_image caption exceeds WhatsApp’s 1024-character limit.')
+      }
+      const conversationId = await resolveConversationId(args)
+      const { whatsapp_message_id } = await engineSendImage({
+        accountId: args.automation.account_id,
+        userId: args.automation.user_id,
+        conversationId,
+        contactId: args.contactId,
+        imageUrl,
+        caption,
+      })
+      return `image sent via Meta (${whatsapp_message_id})`
+    }
+
     case 'send_buttons':
     case 'send_list': {
       const payload = step.step_config as SendButtonsStepConfig | SendListStepConfig
@@ -1133,6 +1174,7 @@ export function matchesWholeWord(
 export function triggerMatches(automation: Automation, ctx: AutomationContext | undefined): boolean {
   if (automation.trigger_type === 'keyword_match') {
     const cfg = automation.trigger_config as KeywordMatchTriggerConfig
+    if (cfg?.exclude_first_inbound && ctx?.is_first_inbound_message) return false
     if (!cfg?.keywords || cfg.keywords.length === 0) return false
     const text = (ctx?.message_text ?? '').toString()
     if (!text) return false

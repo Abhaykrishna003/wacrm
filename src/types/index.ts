@@ -388,6 +388,14 @@ export interface PipelineStage {
 }
 
 export type DealStatus = 'open' | 'won' | 'lost';
+export type DealPaymentMethod = 'upi' | 'cod';
+export type DealPaymentStatus =
+  | 'pending'
+  | 'paid'
+  | 'failed'
+  | 'refunded'
+  | 'cod_due'
+  | 'collected';
 
 export interface Deal {
   id: string;
@@ -407,6 +415,11 @@ export interface Deal {
   notes?: string;
   expected_close_date?: string;
   status?: DealStatus;
+  /** Manually recorded payment method and verification details. */
+  payment_method?: DealPaymentMethod | null;
+  payment_status?: DealPaymentStatus | null;
+  payment_reference?: string | null;
+  payment_confirmed_at?: string | null;
   created_at: string;
   updated_at?: string;
   contact?: Contact;
@@ -493,6 +506,7 @@ export type AutomationTriggerType =
 
 export type AutomationStepType =
   | 'send_message'
+  | 'send_image'
   | 'send_buttons'
   | 'send_list'
   | 'send_template'
@@ -520,6 +534,8 @@ export interface KeywordMatchTriggerConfig {
    */
   match_type: 'exact' | 'contains' | 'word';
   case_sensitive?: boolean;
+  /** Do not fire this keyword automation on a contact's first inbound message. */
+  exclude_first_inbound?: boolean;
 }
 
 export interface TagTriggerConfig {
@@ -547,6 +563,13 @@ export type AutomationTriggerConfig =
 
 export interface SendMessageStepConfig {
   text: string;
+}
+
+export interface SendImageStepConfig {
+  /** Publicly reachable HTTP(S) image URL, or an account-owned Supabase Storage URL. */
+  image_url: string;
+  /** Optional WhatsApp image caption (maximum 1024 characters). */
+  caption?: string;
 }
 
 /**
@@ -628,6 +651,7 @@ export interface SendWebhookStepConfig {
 
 export type AutomationStepConfig =
   | SendMessageStepConfig
+  | SendImageStepConfig
   | SendButtonsStepConfig
   | SendListStepConfig
   | SendTemplateStepConfig

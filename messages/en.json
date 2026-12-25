@@ -825,6 +825,14 @@
     "card": {
       "noContact": "No contact",
       "won": "Won",
+      "paymentUpi": "UPI",
+      "paymentCod": "COD",
+      "paymentPending": "Pending",
+      "paymentPaid": "Paid",
+      "paymentFailed": "Failed",
+      "paymentRefunded": "Refunded",
+      "paymentCodDue": "COD due",
+      "paymentCollected": "Collected",
       "lost": "Lost"
     },
     "form": {
@@ -840,6 +848,22 @@
       "currency": "Currency",
       "expectedCloseDate": "Expected Close Date",
       "stage": "Stage",
+      "paymentMethod": "Payment method",
+      "paymentMethodNone": "Not selected",
+      "paymentMethodUpi": "UPI",
+      "paymentMethodCod": "Cash on Delivery (COD)",
+      "paymentStatus": "Payment status",
+      "paymentStatusPending": "Pending verification",
+      "paymentStatusPaid": "Paid — verified",
+      "paymentStatusFailed": "Payment failed",
+      "paymentStatusRefunded": "Refunded",
+      "paymentStatusCodDue": "Collect on delivery",
+      "paymentStatusCollected": "Collected",
+      "paymentReference": "Transaction reference (UTR)",
+      "paymentReferencePlaceholder": "Enter the UPI transaction reference",
+      "paymentReferenceRequired": "Enter the UPI transaction reference before marking the payment as verified.",
+      "paymentVerifiedAt": "Verified at {date}",
+      "paymentFieldsHint": "Only mark UPI as paid after checking your bank/UPI account. A screenshot alone is not proof of payment.",
       "assignedTo": "Assigned To",
       "unassigned": "Unassigned",
       "notes": "Notes",
@@ -1208,6 +1232,7 @@
     "builder": {
       "steps": {
         "send_message": "Send Message",
+        "send_image": "Send Image",
         "send_buttons": "Send Buttons",
         "send_list": "Send List",
         "send_template": "Send Template",
@@ -1327,6 +1352,11 @@
       "config": {
         "messageText": "Message text",
         "placeholderMessageText": "Hi! Thanks for reaching out…",
+        "imageUrlLabel": "Image URL",
+        "imageUrlPlaceholder": "https://cdn.example.com/product.jpg",
+        "imageUrlHint": "Use a publicly reachable HTTP(S) image URL. Account-owned Supabase Storage links are also supported.",
+        "imageCaptionLabel": "Caption (optional)",
+        "imageCaptionPlaceholder": "Add a short product description…",
         "tagLabel": "Tag",
         "modeLabel": "Mode",
         "modes": {
@@ -1369,7 +1399,9 @@
         "matchExact": "Exact",
         "waitForReply": "Wait for reply before continuing",
         "waitForReplyHint": "Pauses here until the customer taps a button or replies (up to 24h). The steps after this one, including If/Else on message content, then use their reply.",
-        "closeConversationHint": "Sets the conversation status to \"closed\". No configuration needed."
+        "closeConversationHint": "Sets the conversation status to \"closed\". No configuration needed.",
+        "excludeFirstInbound": "Skip first inbound message",
+        "excludeFirstInboundHint": "When enabled, this keyword automation won't run for a contact's first-ever message. Use this to prevent a duplicate welcome reply."
       },
       "preview": {
         "noText": "no text yet",
@@ -1383,7 +1415,8 @@
           "days": "days"
         },
         "when": "when {subject}",
-        "noUrl": "no url"
+        "noUrl": "no url",
+        "noImageUrl": "no image URL"
       }
     }
   },
@@ -2760,6 +2793,10 @@
       "webhookUrlRequired": "webhook URL is required",
       "webhookUrlScheme": "webhook URL must use http or https",
       "webhookUrlInvalid": "webhook URL is not a valid URL",
+      "imageUrlRequired": "image URL is required",
+      "imageUrlScheme": "image URL must use http or https",
+      "imageUrlInvalid": "image URL is not a valid URL",
+      "imageCaptionTooLong": "image caption cannot exceed 1024 characters",
       "unknownStepType": "unknown step type: {type}",
       "keywordRequired": "at least one keyword is required",
       "keywordsEmpty": "keywords cannot be empty strings",

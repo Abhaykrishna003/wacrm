@@ -60,6 +60,36 @@ describe("validateStepsForActivation", () => {
     ]);
   });
 
+  it("validates send_image URL and WhatsApp caption limits", () => {
+    expect(
+      validateStepsForActivation([
+        { step_type: "send_image", step_config: { image_url: "https://cdn.example.com/product.jpg", caption: "A product" } },
+      ]),
+    ).toEqual([])
+
+    expect(
+      validateStepsForActivation([{ step_type: "send_image", step_config: {} }]).map((i) => i.path),
+    ).toEqual(["steps[0].image_url"])
+
+    expect(
+      validateStepsForActivation([
+        { step_type: "send_image", step_config: { image_url: "ftp://cdn.example.com/product.jpg" } },
+      ]).map((i) => i.message),
+    ).toContain("image URL must use http or https")
+
+    expect(
+      validateStepsForActivation([
+        { step_type: "send_image", step_config: { image_url: "not a URL" } },
+      ]).map((i) => i.message),
+    ).toContain("image URL is not a valid URL")
+
+    expect(
+      validateStepsForActivation([
+        { step_type: "send_image", step_config: { image_url: "https://cdn.example.com/product.jpg", caption: "x".repeat(1025) } },
+      ]).map((i) => i.path),
+    ).toEqual(["steps[0].caption"])
+  })
+
   it("validates webhook URLs", () => {
     const good = validateStepsForActivation([
       {
