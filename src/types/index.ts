@@ -388,6 +388,14 @@ export interface PipelineStage {
 }
 
 export type DealStatus = 'open' | 'won' | 'lost';
+export type DealPaymentMethod = 'upi' | 'cod';
+export type DealPaymentStatus =
+  | 'pending'
+  | 'paid'
+  | 'failed'
+  | 'refunded'
+  | 'cod_due'
+  | 'collected';
 
 export interface Deal {
   id: string;
@@ -407,6 +415,11 @@ export interface Deal {
   notes?: string;
   expected_close_date?: string;
   status?: DealStatus;
+  /** Manually recorded payment method and verification details. */
+  payment_method?: DealPaymentMethod | null;
+  payment_status?: DealPaymentStatus | null;
+  payment_reference?: string | null;
+  payment_confirmed_at?: string | null;
   created_at: string;
   updated_at?: string;
   contact?: Contact;
