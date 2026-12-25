@@ -70,6 +70,12 @@ export function DealForm({
   const [assignedTo, setAssignedTo] = useState("");
   const [expectedCloseDate, setExpectedCloseDate] = useState("");
   const [notes, setNotes] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<"" | "upi" | "cod">("");
+  const [paymentStatus, setPaymentStatus] = useState<
+    "" | "pending" | "paid" | "failed" | "refunded" | "cod_due" | "collected"
+  >("");
+  const [paymentReference, setPaymentReference] = useState("");
+  const [paymentConfirmedAt, setPaymentConfirmedAt] = useState<string | null>(null);
 
   const [contacts, setContacts] = useState<Contact[]>([]);
   const [contactSearch, setContactSearch] = useState("");
@@ -104,6 +110,17 @@ export function DealForm({
       setAssignedTo(deal.assigned_to ?? "");
       setExpectedCloseDate(deal.expected_close_date ?? "");
       setNotes(deal.notes ?? "");
+      setPaymentMethod(deal.payment_method ?? "");
+      setPaymentStatus(
+        deal.payment_status ??
+          (deal.payment_method === "upi"
+            ? "pending"
+            : deal.payment_method === "cod"
+              ? "cod_due"
+              : ""),
+      );
+      setPaymentReference(deal.payment_reference ?? "");
+      setPaymentConfirmedAt(deal.payment_confirmed_at ?? null);
     } else {
       setTitle("");
       setValue("");
@@ -113,6 +130,10 @@ export function DealForm({
       setAssignedTo("");
       setExpectedCloseDate("");
       setNotes("");
+      setPaymentMethod("");
+      setPaymentStatus("");
+      setPaymentReference("");
+      setPaymentConfirmedAt(null);
     }
   }, [open, deal, defaultStageId, stages, defaultCurrency]);
   /* eslint-enable react-hooks/set-state-in-effect */
@@ -189,6 +210,12 @@ export function DealForm({
     }
     setSaving(true);
 
+    if (paymentMethod === "upi" && paymentStatus === "paid" && !paymentReference.trim()) {
+      toast.error(t("paymentReferenceRequired"));
+      setSaving(false);
+      return;
+    }
+
     const payload = {
       title: title.trim(),
       value: parseFloat(value) || 0,
@@ -199,6 +226,13 @@ export function DealForm({
       assigned_to: assignedTo || null,
       notes: notes.trim() || null,
       expected_close_date: expectedCloseDate || null,
+      payment_method: paymentMethod || null,
+      payment_status: paymentStatus || null,
+      payment_reference: paymentMethod === "upi" ? paymentReference.trim() || null : null,
+      payment_confirmed_at:
+        paymentStatus === "paid" || paymentStatus === "collected"
+          ? paymentConfirmedAt ?? new Date().toISOString()
+          : null,
     };
 
     if (deal) {
@@ -390,6 +424,89 @@ export function DealForm({
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div className="grid gap-3 rounded-lg border border-border bg-muted/30 p-3">
+              <div className="grid gap-2">
+                <Label className="text-muted-foreground">{t("paymentMethod")}</Label>
+                <select
+                  value={paymentMethod}
+                  onChange={(e) => {
+                    const next = e.target.value as "" | "upi" | "cod";
+                    setPaymentMethod(next);
+                    setPaymentStatus(next === "upi" ? "pending" : next === "cod" ? "cod_due" : "");
+                    setPaymentReference("");
+                    setPaymentConfirmedAt(null);
+                  }}
+                  className="h-9 w-full rounded-lg border border-border bg-muted px-2.5 text-sm text-foreground outline-none focus:border-primary"
+                >
+                  <option value="">{t("paymentMethodNone")}</option>
+                  <option value="upi">{t("paymentMethodUpi")}</option>
+                  <option value="cod">{t("paymentMethodCod")}</option>
+                </select>
+              </div>
+
+              <div className="grid gap-2">
+                <Label className="text-muted-foreground">{t("paymentStatus")}</Label>
+                <select
+                  value={paymentStatus}
+                  disabled={!paymentMethod}
+                  onChange={(e) => {
+                    const next = e.target.value as
+                      | ""
+                      | "pending"
+                      | "paid"
+                      | "failed"
+                      | "refunded"
+                      | "cod_due"
+                      | "collected";
+                    setPaymentStatus(next);
+                    setPaymentConfirmedAt(
+                      next === "paid" || next === "collected"
+                        ? new Date().toISOString()
+                        : null,
+                    );
+                  }}
+                  className="h-9 w-full rounded-lg border border-border bg-muted px-2.5 text-sm text-foreground outline-none focus:border-primary disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {!paymentMethod && <option value="">{t("paymentMethodNone")}</option>}
+                  {paymentMethod === "upi" && (
+                    <>
+                      <option value="pending">{t("paymentStatusPending")}</option>
+                      <option value="paid">{t("paymentStatusPaid")}</option>
+                      <option value="failed">{t("paymentStatusFailed")}</option>
+                      <option value="refunded">{t("paymentStatusRefunded")}</option>
+                    </>
+                  )}
+                  {paymentMethod === "cod" && (
+                    <>
+                      <option value="cod_due">{t("paymentStatusCodDue")}</option>
+                      <option value="collected">{t("paymentStatusCollected")}</option>
+                    </>
+                  )}
+                </select>
+              </div>
+
+              {paymentMethod === "upi" && (
+                <div className="grid gap-2">
+                  <Label className="text-muted-foreground">{t("paymentReference")}</Label>
+                  <Input
+                    value={paymentReference}
+                    onChange={(e) => setPaymentReference(e.target.value)}
+                    placeholder={t("paymentReferencePlaceholder")}
+                    className="border-border bg-muted text-foreground"
+                  />
+                  {paymentStatus === "paid" && paymentConfirmedAt && (
+                    <p className="text-[11px] text-muted-foreground">
+                      {t("paymentVerifiedAt", {
+                        date: new Date(paymentConfirmedAt).toLocaleString(),
+                      })}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              <p className="text-[11px] text-muted-foreground">{t("paymentFieldsHint")}</p>
             </div>
 
             <div className="grid gap-2">
