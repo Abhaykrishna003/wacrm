@@ -948,6 +948,7 @@ async function processMessage(
         // Only set on interactive taps; drives the interactive_reply
         // trigger's exact-id match.
         interactive_reply_id: interactiveReplyId ?? undefined,
+        is_first_inbound_message: isFirstInboundMessage,
       },
     }).catch((err) => console.error('[automations] dispatch failed:', err))
   }
