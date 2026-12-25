@@ -521,6 +521,8 @@ export interface KeywordMatchTriggerConfig {
    */
   match_type: 'exact' | 'contains' | 'word';
   case_sensitive?: boolean;
+  /** Do not fire this keyword automation on a contact's first inbound message. */
+  exclude_first_inbound?: boolean;
 }
 
 export interface TagTriggerConfig {
