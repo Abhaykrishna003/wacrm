@@ -50,6 +50,8 @@ export interface AutomationContext {
   agent_id?: string
   /** Button / list-row id the customer tapped, for interactive_reply. */
   interactive_reply_id?: string
+  /** True when the inbound message is the contact's first-ever customer message. */
+  is_first_inbound_message?: boolean
 }
 
 export interface DispatchInput {
@@ -1172,6 +1174,7 @@ export function matchesWholeWord(
 export function triggerMatches(automation: Automation, ctx: AutomationContext | undefined): boolean {
   if (automation.trigger_type === 'keyword_match') {
     const cfg = automation.trigger_config as KeywordMatchTriggerConfig
+    if (cfg?.exclude_first_inbound && ctx?.is_first_inbound_message) return false
     if (!cfg?.keywords || cfg.keywords.length === 0) return false
     const text = (ctx?.message_text ?? '').toString()
     if (!text) return false
