@@ -31,6 +31,26 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
   const locale = useLocale();
   const contactLabel = deal.contact?.name || deal.contact?.phone || t("noContact");
   const assigneeLabel = deal.assignee?.full_name || null;
+  const paymentMethodLabel =
+    deal.payment_method === "upi"
+      ? t("paymentUpi")
+      : deal.payment_method === "cod"
+        ? t("paymentCod")
+        : null;
+  const paymentStatusLabel =
+    deal.payment_status === "pending"
+      ? t("paymentPending")
+      : deal.payment_status === "paid"
+        ? t("paymentPaid")
+        : deal.payment_status === "failed"
+          ? t("paymentFailed")
+          : deal.payment_status === "refunded"
+            ? t("paymentRefunded")
+            : deal.payment_status === "cod_due"
+              ? t("paymentCodDue")
+              : deal.payment_status === "collected"
+                ? t("paymentCollected")
+                : null;
 
   return (
     <button
@@ -92,6 +112,16 @@ export function DealCard({ deal, stage, onEdit, isOverlay }: DealCardProps) {
           </span>
         )}
       </div>
+
+      {paymentMethodLabel && (
+        <div className="mt-2">
+          <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background/70 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+            {paymentMethodLabel}
+            {paymentStatusLabel ? <span aria-hidden>·</span> : null}
+            {paymentStatusLabel}
+          </span>
+        </div>
+      )}
 
       {assigneeLabel && (
         <div className="mt-2 flex items-center justify-end">
