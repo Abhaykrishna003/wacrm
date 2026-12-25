@@ -8,7 +8,7 @@
  *
  * Adding a new theme is a two-step change:
  *   1. Append the new `html[data-theme="<id>"]` block in globals.css
- *      with every token from an existing theme (use violet as the
+ *      with every token from an existing theme (use forest as the
  *      shape reference).
  *   2. Add an entry below. The order here drives the picker grid.
  */
@@ -77,7 +77,7 @@ export const THEMES: ReadonlyArray<ThemeMeta> = [
   {
     id: "violet",
     name: "Violet",
-    tagline: "The default — confident, slightly playful.",
+    tagline: "Classic violet — confident and slightly playful."
     swatch: "oklch(0.526 0.247 293)",
   },
   {
