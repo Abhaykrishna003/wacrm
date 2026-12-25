@@ -42,7 +42,7 @@ const ROLE_CHIP: Record<
     labelKey: "roleOwner",
     // Amber: scarce, immutable, "the boss" — gets visual emphasis.
     className:
-      "border-amber-600/25 bg-amber-500/10 text-amber-800 dark:text-amber-800 dark:text-amber-300",
+      "border-amber-600/25 bg-amber-500/10 text-amber-800 dark:text-amber-300",
   },
   admin: {
     icon: Shield,
@@ -279,7 +279,7 @@ export function Sidebar({ open = false, onClose }: SidebarProps) {
                   <Link
                     href={item.href}
                     className={cn(
-                      "flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors lg:py-2",
+                      "flex min-h-11 items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 text-sm font-medium transition-all duration-150",
                       isActive
                         ? "border-primary/15 bg-primary/10 text-primary shadow-sm"
                         : "text-muted-foreground hover:bg-sidebar-accent/70 hover:text-foreground",
