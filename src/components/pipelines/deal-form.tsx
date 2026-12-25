@@ -83,6 +83,7 @@ export function DealForm({
   const [statusAction, setStatusAction] = useState<DealStatus | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [verifyingPayment, setVerifyingPayment] = useState(false);
 
   // Reset the form fields every time the sheet opens or its input
   // props change. This is a legitimate prop-driven sync; the rule is
@@ -261,6 +262,28 @@ export function DealForm({
     onSaved();
   }
 
+  async function handleVerifyPayment() {
+    if (!deal) return;
+    const confirmed = window.confirm(
+      "Have you personally verified that the full order amount has been credited to Shreyas Home? Only continue after checking your bank or UPI app."
+    );
+    if (!confirmed) return;
+
+    setVerifyingPayment(true);
+    const { data, error } = await supabase.rpc("verify_order_upi_payment", {
+      p_deal_id: deal.id,
+    });
+    setVerifyingPayment(false);
+
+    if (error) {
+      toast.error(error.message || "Payment verification failed.");
+      return;
+    }
+    toast.success("Payment verified. Order moved to Order Confirmed.");
+    onOpenChange(false);
+    onSaved();
+  }
+
   async function handleDelete() {
     if (!deal) return;
     setDeleting(true);
@@ -417,6 +440,32 @@ export function DealForm({
                 className="min-h-[100px] border-border bg-muted text-foreground"
               />
             </div>
+
+            {deal &&
+              deal.stage_id === stages.find((s) => s.name.trim().toLowerCase() === "price sent")?.id &&
+              (deal as Deal & { payment_method?: string }).payment_method?.toLowerCase() === "upi" && (
+                <div className="space-y-2 rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-3">
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">UPI payment verification</p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Check your bank or UPI app and confirm the full amount has arrived before using this action.
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    onClick={handleVerifyPayment}
+                    disabled={verifyingPayment}
+                    className="w-full bg-emerald-600 text-white hover:bg-emerald-700 disabled:opacity-50"
+                  >
+                    {verifyingPayment ? (
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    ) : (
+                      <Check className="mr-2 h-4 w-4" />
+                    )}
+                    {verifyingPayment ? "Verifying payment…" : "Verify payment & confirm order"}
+                  </Button>
+                </div>
+              )}
 
             {deal && (
               <div className="space-y-2 rounded-lg border border-border bg-muted/50 p-3">
